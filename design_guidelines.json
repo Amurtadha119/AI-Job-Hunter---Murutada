@@ -1,0 +1,81 @@
+{
+  "theme": "light",
+  "archetype": "Swiss & High-Contrast",
+  "typography": {
+    "heading_font": "Cabinet Grotesk",
+    "body_font": "IBM Plex Sans",
+    "import_url": "https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&display=swap",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+    "hierarchy": {
+      "h1": "text-5xl lg:text-6xl tracking-tighter font-black text-[#050505]",
+      "h2": "text-3xl lg:text-4xl tracking-tight font-bold text-[#050505]",
+      "h3": "text-xl lg:text-2xl tracking-tight font-bold text-[#050505]",
+      "h4": "text-lg font-semibold tracking-tight text-[#050505]",
+      "body": "text-base font-normal leading-relaxed text-[#374151]",
+      "small_label": "text-xs font-semibold tracking-[0.2em] uppercase text-[#6B7280]"
+    }
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F9FAFB",
+    "surface_hover": "#F3F4F6",
+    "border": "#E5E7EB",
+    "primary": "#002FA7",
+    "primary_hover": "#002480",
+    "text_main": "#050505",
+    "text_muted": "#6B7280",
+    "success": "#10B981",
+    "warning": "#F59E0B"
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "p-6, p-8, p-12 for major sections",
+    "grid_strategy": "Control Room Grid: grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-6 for dashboard. Strict alignment.",
+    "border_radius": "rounded-none or rounded-sm (2px to 4px) for Brutalist/Swiss feel. NO heavily rounded corners."
+  },
+  "surface_strategies": {
+    "dashboard_cards": "Flat background (bg-[#F9FAFB]), 1px subtle border (border-[#E5E7EB]), NO shadow. On hover, subtle lift (-translate-y-[1px]) and shadow-sm.",
+    "buttons": "Square or minimally rounded. Primary buttons bg-[#002FA7] text-white. High contrast.",
+    "glassmorphism": "Avoid in this theme unless for sticky header (bg-white/80 backdrop-blur-md border-b border-gray-100)."
+  },
+  "components": {
+    "upload_zone": "Large area, bg-[#F9FAFB], border-2 border-dashed border-[#E5E7EB], hover:border-[#002FA7]. Center aligned text, clear typography. Use data-testid='upload-resume-dropzone'.",
+    "toggles": "Shadcn switch. data-testid='international-jobs-toggle'.",
+    "job_cards": "Bento style. Title text-xl, match percentage prominently displayed (e.g., text-4xl text-[#002FA7] font-black). data-testid='job-match-card'.",
+    "auth": "Split screen layout with abstract geometric background on one side, minimal form on the other."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "auth_background",
+        "url": "https://images.unsplash.com/photo-1741806914412-340ca16e9175?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMG1pbmltYWwlMjB3aGl0ZXxlbnwwfHx8fDE3ODExNjI2NzR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract white geometric paper curving, used as a subtle, minimal background for the login/auth split screen."
+      },
+      {
+        "category": "user_avatar_placeholder",
+        "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MTEyMzY4N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Professional user headshot to use in the top-right nav bar or user profile section."
+      },
+      {
+        "category": "empty_state_illustration",
+        "url": "https://images.unsplash.com/photo-1643267514395-b36b3f7e8281?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHx0ZWNoJTIwY29tcGFueSUyMG9mZmljZSUyMG1pbmltYWx8ZW58MHx8fHwxNzgxMTYyNjc0fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Clean, minimal desk setup to be used as a graphic for empty states."
+      }
+    ],
+    "icons": "lucide-react for functional icons (upload, search, map-pin, globe). Keep stroke width at 1.5 for a sophisticated, light look."
+  },
+  "interactions_and_motion": {
+    "hover_states": "All buttons must change background color or invert. Strict transition (transition-colors duration-200).",
+    "page_load": "Use Framer Motion to stagger the appearance of job match cards.",
+    "focus_states": "focus:ring-2 focus:ring-[#002FA7] focus:ring-offset-2"
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: Include `data-testid` attribute on ALL interactive elements (buttons, inputs, toggles, cards).",
+    "Use standard React .js files, NOT .tsx files.",
+    "Implement the UI primarily using raw Tailwind + HTML structure for large bento layouts to avoid Shadcn Card bloat, but use Shadcn for Inputs, Switches, and Dialogs.",
+    "Maintain high contrast. Text should be heavily readable.",
+    "Match % should be the dominant metric visually on the job card.",
+    "Update index.css and tailwind.config.js to include Cabinet Grotesk and IBM Plex Sans.",
+    "Build the dashboard using a 'Control Room' grid layout.",
+    "Never use placeholders for images. Use the URLs provided in the media object."
+  ]
+}
